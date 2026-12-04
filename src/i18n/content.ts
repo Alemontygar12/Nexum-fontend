@@ -180,7 +180,7 @@ export const TRANSLATIONS = {
       about: 'About Us',
       products: 'Product Lines',
       contact: 'Contact',
-      cta: 'Contact Us',
+      cta: 'Get a Quote',
       brandSub: 'Auto Parts Trading',
       langTooltip: 'Switch language to Spanish / English',
     },
@@ -190,7 +190,7 @@ export const TRANSLATIONS = {
       subtitle: 'Bridging Global Automotive Manufacturing with the Mexican Market.',
       description:
         'Direct import and specialized distribution of high-performance spare parts for passenger cars and commercial buses. Certified quality, reliable supply chain, and dedicated B2B support across Mexico.',
-      ctaPrimary: 'Contact Us',
+      ctaPrimary: 'Get a Quote via WhatsApp',
       ctaSecondary: 'Our Product Lines',
       whatsappText:
         'Hello Nexum Auto Parts Trading, I would like to connect regarding spare parts / supply partnerships.',
@@ -273,7 +273,7 @@ export const TRANSLATIONS = {
     },
     segments: {
       eyebrow: 'SECTORS & PARTNERS',
-      title: 'Built for operational uptime and global trade',
+      title: 'Solutions tailored to your operation',
       cards: [
         {
           title: 'Commercial Bus Fleets',
@@ -290,8 +290,8 @@ export const TRANSLATIONS = {
       ],
     },
     contact: {
-      eyebrow: 'CONTACT & PARTNERSHIPS',
-      title: 'Expand your supply network or request OEM quotes',
+      eyebrow: 'CONTACT & QUOTES',
+      title: 'Build your supply line or request a quote for a part number',
       lead: 'Looking for a specific part number or want to develop a supply line for your fleet or auto parts store? Contact us directly.',
       emailLabel: 'Email',
       whatsappLabel: 'WhatsApp / International Sales',
@@ -301,8 +301,8 @@ export const TRANSLATIONS = {
       copiedBtn: 'Copied!',
       openWhatsApp: 'Message on WhatsApp',
       sendEmail: 'Send Email',
-      formTitle: 'Quick Procurement & Partnership Inquiry',
-      formSubtitle: 'Send your OEM part numbers or partnership proposal directly via WhatsApp or Email.',
+      formTitle: 'Quick Quote / Contact Request',
+      formSubtitle: 'Send your requirement or OEM part number directly via WhatsApp or email.',
       fieldName: 'Full Name / Company',
       fieldNamePh: 'e.g. Global Parts Co. / John Doe',
       fieldType: 'Inquiry Type',
@@ -324,7 +324,7 @@ export const TRANSLATIONS = {
     footer: {
       tagline: 'Direct import and specialized distribution of high-performance spare parts for passenger cars and commercial buses across Mexico.',
       linksTitle: 'Navigation',
-      contactTitle: 'Procurement & Sales',
+      contactTitle: 'Direct Contact',
       rights: 'Nexum Auto Parts Trading. All rights reserved.',
       locationShort: 'State of Mexico, Mexico',
     },

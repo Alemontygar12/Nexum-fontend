@@ -17,6 +17,10 @@ const t = TRANSLATIONS[initialLang];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#0D2A4F" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
     <link rel="icon" type="image/jpeg" href="/images/logo.jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -207,9 +211,7 @@ const t = TRANSLATIONS[initialLang];
             if (targetChip) {
               var chosen = targetChip.getAttribute('data-lang-chip');
               var current = document.documentElement.getAttribute('data-lang') || 'es';
-              if (chosen === current) {
-                window.nexumToggleLang();
-              } else {
+              if (chosen !== current) {
                 window.nexumSetLang(chosen);
               }
             } else {
