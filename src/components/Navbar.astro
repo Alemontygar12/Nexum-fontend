@@ -1,0 +1,192 @@
+---
+import { TRANSLATIONS, CONTACT } from '../i18n/content';
+import { Phone, Mail, MapPin, Globe, Menu, X, MessageCircle } from 'lucide-astro';
+
+const t = TRANSLATIONS.es;
+const defaultWaHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(t.hero.whatsappText)}`;
+---
+
+<!-- Top Corporate Utility Bar (Dominant Blue) -->
+<div class="bg-nexum-navy text-slate-200 text-xs border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-4 sm:gap-6 truncate">
+      <a
+        href={`mailto:${CONTACT.email}`}
+        class="inline-flex items-center gap-1.5 hover:text-white transition-colors truncate"
+      >
+        <Mail class="w-3.5 h-3.5 text-nexum-red shrink-0" />
+        <span class="font-mono tracking-tight">{CONTACT.email}</span>
+      </a>
+      <a
+        href={defaultWaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa-key="hero.whatsappText"
+        class="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors"
+      >
+        <Phone class="w-3.5 h-3.5 text-nexum-red shrink-0" />
+        <span class="font-mono">{CONTACT.whatsappDisplay}</span>
+      </a>
+    </div>
+    <div class="hidden md:flex items-center gap-1.5 text-slate-300">
+      <MapPin class="w-3.5 h-3.5 text-nexum-red shrink-0" />
+      <span data-i18n="footer.locationShort">{t.footer.locationShort}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Sticky Navigation -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-nexum-border shadow-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
+    <!-- Brand Logo -->
+    <a href="#inicio" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+      <img
+        src="/images/logo.jpeg"
+        alt="Comercializadora de Autopartes Nexum"
+        class="h-12 sm:h-14 w-auto object-contain rounded-sm"
+      />
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-nexum-blue">
+      <a href="#inicio" data-i18n="nav.home" class="hover:text-nexum-red transition-colors py-1">
+        {t.nav.home}
+      </a>
+      <a href="#nosotros" data-i18n="nav.about" class="hover:text-nexum-red transition-colors py-1">
+        {t.nav.about}
+      </a>
+      <a href="#productos" data-i18n="nav.products" class="hover:text-nexum-red transition-colors py-1">
+        {t.nav.products}
+      </a>
+      <a href="#contacto" data-i18n="nav.contact" class="hover:text-nexum-red transition-colors py-1">
+        {t.nav.contact}
+      </a>
+    </nav>
+
+    <!-- Actions: EN/ES Switcher + Primary CTA -->
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- EN / ES Personalized Language Button -->
+      <button
+        type="button"
+        data-lang-toggle
+        aria-label={t.nav.langTooltip}
+        class="inline-flex items-center gap-1.5 px-1.5 py-1 rounded-full bg-slate-100 border border-slate-200 hover:border-nexum-blue/40 transition-all cursor-pointer select-none"
+      >
+        <Globe class="w-3.5 h-3.5 text-nexum-blue ml-1 hidden sm:block" />
+        <span
+          data-lang-chip="en"
+          class="px-2 py-1 text-xs font-bold tracking-wide rounded-full text-slate-600 transition-all"
+        >
+          EN
+        </span>
+        <span class="text-slate-300 text-xs font-bold">/</span>
+        <span
+          data-lang-chip="es"
+          class="px-2 py-1 text-xs font-bold tracking-wide rounded-full bg-nexum-blue text-white shadow-xs transition-all"
+        >
+          ES
+        </span>
+      </button>
+
+      <!-- Primary Red CTA -->
+      <a
+        href={defaultWaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa-key="hero.whatsappText"
+        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-nexum-red hover:bg-nexum-red-hover text-white text-sm font-semibold shadow-sm hover:shadow transition-all"
+      >
+        <MessageCircle class="w-4 h-4 shrink-0" />
+        <span data-i18n="nav.cta">{t.nav.cta}</span>
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Menu"
+        class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-nexum-blue hover:bg-nexum-blue-tint transition-colors cursor-pointer"
+      >
+        <Menu id="menu-icon-open" class="w-6 h-6" />
+        <X id="menu-icon-close" class="w-6 h-6 hidden" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-nexum-border bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
+      <a
+        href="#inicio"
+        data-i18n="nav.home"
+        class="mobile-nav-link px-3 py-2 rounded-md text-sm font-semibold text-nexum-blue hover:bg-nexum-blue-tint"
+      >
+        {t.nav.home}
+      </a>
+      <a
+        href="#nosotros"
+        data-i18n="nav.about"
+        class="mobile-nav-link px-3 py-2 rounded-md text-sm font-semibold text-nexum-blue hover:bg-nexum-blue-tint"
+      >
+        {t.nav.about}
+      </a>
+      <a
+        href="#productos"
+        data-i18n="nav.products"
+        class="mobile-nav-link px-3 py-2 rounded-md text-sm font-semibold text-nexum-blue hover:bg-nexum-blue-tint"
+      >
+        {t.nav.products}
+      </a>
+      <a
+        href="#contacto"
+        data-i18n="nav.contact"
+        class="mobile-nav-link px-3 py-2 rounded-md text-sm font-semibold text-nexum-blue hover:bg-nexum-blue-tint"
+      >
+        {t.nav.contact}
+      </a>
+      <a
+        href={defaultWaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa-key="hero.whatsappText"
+        class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-nexum-red hover:bg-nexum-red-hover text-white text-sm font-semibold"
+      >
+        <MessageCircle class="w-4 h-4" />
+        <span data-i18n="nav.cta">{t.nav.cta}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('mobile-menu-btn');
+    var menu = document.getElementById('mobile-menu');
+    var openIcon = document.getElementById('menu-icon-open');
+    var closeIcon = document.getElementById('menu-icon-close');
+    if (!btn || !menu) return;
+
+    function toggleMenu(forceClose) {
+      var isHidden = menu.classList.contains('hidden');
+      if (forceClose || !isHidden) {
+        menu.classList.add('hidden');
+        openIcon && openIcon.classList.remove('hidden');
+        closeIcon && closeIcon.classList.add('hidden');
+      } else {
+        menu.classList.remove('hidden');
+        openIcon && openIcon.classList.add('hidden');
+        closeIcon && closeIcon.classList.remove('hidden');
+      }
+    }
+
+    btn.addEventListener('click', function () {
+      toggleMenu(false);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        toggleMenu(true);
+      });
+    });
+  })();
+</script>

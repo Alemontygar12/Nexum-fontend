@@ -1,0 +1,223 @@
+---
+import '../styles/global.css';
+import { TRANSLATIONS, CONTACT } from '../i18n/content';
+
+interface Props {
+  initialLang?: 'es' | 'en';
+}
+
+const { initialLang = 'es' } = Astro.props;
+const t = TRANSLATIONS[initialLang];
+---
+
+<!doctype html>
+<html lang={initialLang} data-lang={initialLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="icon" type="image/jpeg" href="/images/logo.jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = params.get('lang');
+          var saved = localStorage.getItem('nexum_lang');
+          var lang = (urlLang === 'en' || urlLang === 'es') ? urlLang : (saved === 'en' || saved === 'es') ? saved : 'es';
+          document.documentElement.setAttribute('lang', lang);
+          document.documentElement.setAttribute('data-lang', lang);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased bg-white text-slate-900 selection:bg-nexum-blue selection:text-white">
+    <slot />
+
+    <script
+      id="nexum-i18n-data"
+      type="application/json"
+      set:html={JSON.stringify({ translations: TRANSLATIONS, contact: CONTACT })}
+    />
+
+    <script is:inline>
+      (function () {
+        var dataEl = document.getElementById('nexum-i18n-data');
+        if (!dataEl) return;
+        var payload = JSON.parse(dataEl.textContent || '{}');
+        var TRANSLATIONS = payload.translations;
+        var CONTACT = payload.contact;
+
+        function getByPath(obj, path) {
+          return path.split('.').reduce(function (acc, key) {
+            return acc && acc[key] !== undefined ? acc[key] : undefined;
+          }, obj);
+        }
+
+        function applyLanguage(lang, animate) {
+          if (lang !== 'es' && lang !== 'en') lang = 'es';
+          var dict = TRANSLATIONS[lang];
+          if (!dict) return;
+
+          if (animate) {
+            document.documentElement.classList.add('i18n-switching');
+          }
+
+          document.documentElement.setAttribute('lang', lang);
+          document.documentElement.setAttribute('data-lang', lang);
+          document.title = dict.meta.title;
+          var metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) metaDesc.setAttribute('content', dict.meta.description);
+
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            var val = getByPath(dict, key);
+            if (typeof val === 'string') {
+              el.textContent = val;
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n-placeholder');
+            var val = getByPath(dict, key);
+            if (typeof val === 'string') {
+              el.setAttribute('placeholder', val);
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n-alt');
+            var val = getByPath(dict, key);
+            if (typeof val === 'string') {
+              el.setAttribute('alt', val);
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-options]').forEach(function (selectEl) {
+            var key = selectEl.getAttribute('data-i18n-options');
+            var arr = getByPath(dict, key);
+            if (Array.isArray(arr)) {
+              var placeholderKey = selectEl.getAttribute('data-options-placeholder');
+              var placeholderText = placeholderKey ? getByPath(dict, placeholderKey) : null;
+              var currentIdx = selectEl.selectedIndex >= 0 ? selectEl.selectedIndex : 0;
+              selectEl.innerHTML = '';
+
+              if (typeof placeholderText === 'string') {
+                var placeholderOpt = document.createElement('option');
+                placeholderOpt.value = '';
+                placeholderOpt.textContent = placeholderText;
+                placeholderOpt.disabled = true;
+                placeholderOpt.selected = true;
+                selectEl.appendChild(placeholderOpt);
+              }
+
+              arr.forEach(function (optText) {
+                var opt = document.createElement('option');
+                opt.value = optText;
+                opt.textContent = optText;
+                selectEl.appendChild(opt);
+              });
+
+              if (currentIdx < selectEl.options.length) {
+                selectEl.selectedIndex = currentIdx;
+              }
+            }
+          });
+
+          document.querySelectorAll('[data-wa-key]').forEach(function (linkEl) {
+            var key = linkEl.getAttribute('data-wa-key');
+            var msg = getByPath(dict, key);
+            if (typeof msg === 'string') {
+              linkEl.setAttribute(
+                'href',
+                'https://wa.me/' + CONTACT.whatsappRaw + '?text=' + encodeURIComponent(msg)
+              );
+            }
+          });
+
+          document.querySelectorAll('[data-mailto-key]').forEach(function (linkEl) {
+            var key = linkEl.getAttribute('data-mailto-key');
+            var subject = getByPath(dict, key);
+            if (typeof subject === 'string') {
+              linkEl.setAttribute(
+                'href',
+                'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent(subject)
+              );
+            }
+          });
+
+          // Update EN/ES toggle buttons
+          document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+            btn.setAttribute('aria-label', dict.nav.langTooltip);
+            btn.setAttribute('title', dict.nav.langTooltip);
+            var esChip = btn.querySelector('[data-lang-chip="es"]');
+            var enChip = btn.querySelector('[data-lang-chip="en"]');
+            if (esChip && enChip) {
+              if (lang === 'es') {
+                esChip.classList.add('bg-nexum-blue', 'text-white', 'shadow-xs');
+                esChip.classList.remove('text-slate-600');
+                enChip.classList.remove('bg-nexum-blue', 'text-white', 'shadow-xs');
+                enChip.classList.add('text-slate-600');
+              } else {
+                enChip.classList.add('bg-nexum-red', 'text-white', 'shadow-xs');
+                enChip.classList.remove('text-slate-600');
+                esChip.classList.remove('bg-nexum-blue', 'text-white', 'shadow-xs');
+                esChip.classList.add('text-slate-600');
+              }
+            }
+          });
+
+          try {
+            localStorage.setItem('nexum_lang', lang);
+            var url = new URL(window.location.href);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', url.toString());
+          } catch (e) {}
+
+          if (animate) {
+            setTimeout(function () {
+              document.documentElement.classList.remove('i18n-switching');
+            }, 120);
+          }
+        }
+
+        window.nexumSetLang = function (lang) {
+          applyLanguage(lang, true);
+        };
+
+        window.nexumToggleLang = function () {
+          var current = document.documentElement.getAttribute('data-lang') || 'es';
+          applyLanguage(current === 'es' ? 'en' : 'es', true);
+        };
+
+        // Initial hydration on load
+        var initial = document.documentElement.getAttribute('data-lang') || 'es';
+        applyLanguage(initial, false);
+
+        // Bind toggle buttons
+        document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            var targetChip = e.target.closest('[data-lang-chip]');
+            if (targetChip) {
+              var chosen = targetChip.getAttribute('data-lang-chip');
+              var current = document.documentElement.getAttribute('data-lang') || 'es';
+              if (chosen === current) {
+                window.nexumToggleLang();
+              } else {
+                window.nexumSetLang(chosen);
+              }
+            } else {
+              window.nexumToggleLang();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

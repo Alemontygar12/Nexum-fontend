@@ -1,0 +1,67 @@
+---
+import { TRANSLATIONS, CONTACT } from '../i18n/content';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-astro';
+
+const t = TRANSLATIONS.es;
+const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(t.hero.whatsappText)}`;
+const navLinks = [
+  { href: '#inicio', key: 'nav.home' },
+  { href: '#nosotros', key: 'nav.about' },
+  { href: '#productos', key: 'nav.products' },
+  { href: '#contacto', key: 'nav.contact' },
+];
+---
+
+<footer class="relative overflow-hidden bg-nexum-navy text-slate-300">
+  <div class="absolute inset-0 bg-engineering-grid opacity-40"></div>
+  <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <a href="#inicio" class="inline-flex items-center gap-3">
+          <img src="/images/logo.jpeg" alt={t.meta.title} class="h-14 w-auto rounded-md bg-white p-1.5 object-contain" loading="lazy" />
+        </a>
+        <p class="mt-5 max-w-md text-sm leading-7 text-slate-400" data-i18n="footer.tagline">
+          {t.footer.tagline}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white" data-i18n="footer.linksTitle">
+          {t.footer.linksTitle}
+        </h3>
+        <nav class="mt-5 flex flex-col gap-3 text-sm">
+          {navLinks.map((link) => (
+            <a href={link.href} class="w-fit text-slate-400 transition hover:text-white" data-i18n={link.key}>
+              {t.nav[link.key.replace('nav.', '') as keyof typeof t.nav]}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white" data-i18n="footer.contactTitle">
+          {t.footer.contactTitle}
+        </h3>
+        <div class="mt-5 space-y-4 text-sm">
+          <a href={`mailto:${CONTACT.email}`} class="flex items-start gap-3 text-slate-400 transition hover:text-white">
+            <Mail class="mt-0.5 h-4 w-4 shrink-0 text-nexum-red" />
+            <span class="break-all">{CONTACT.email}</span>
+          </a>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-wa-key="hero.whatsappText" class="flex items-center gap-3 text-slate-400 transition hover:text-white">
+            <MessageCircle class="h-4 w-4 shrink-0 text-nexum-red" />
+            <span>{CONTACT.whatsappDisplay}</span>
+          </a>
+          <div class="flex items-start gap-3 text-slate-400">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-nexum-red" />
+            <span data-i18n="footer.locationShort">{t.footer.locationShort}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+      <p data-i18n="footer.rights">{t.footer.rights}</p>
+      <p class="font-mono">{CONTACT.email}</p>
+    </div>
+  </div>
+</footer>

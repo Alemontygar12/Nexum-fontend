@@ -1,0 +1,293 @@
+---
+import { TRANSLATIONS, CONTACT } from '../i18n/content';
+import { Copy, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-astro';
+
+const t = TRANSLATIONS.es;
+const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(t.hero.whatsappText)}`;
+---
+
+<section id="contacto" class="relative overflow-hidden bg-white py-20 sm:py-24">
+  <div class="absolute inset-y-0 left-0 w-1/4 bg-engineering-grid-light opacity-50"></div>
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <div class="lg:col-span-5">
+      <p class="text-sm font-bold uppercase tracking-[0.24em] text-nexum-red" data-i18n="contact.eyebrow">
+        {t.contact.eyebrow}
+      </p>
+      <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-nexum-blue sm:text-4xl" data-i18n="contact.title">
+        {t.contact.title}
+      </h2>
+      <p class="mt-5 text-base leading-8 text-nexum-slate" data-i18n="contact.lead">
+        {t.contact.lead}
+      </p>
+
+      <div class="mt-8 space-y-4">
+        <div class="flex items-start gap-4 rounded-2xl border border-nexum-border bg-nexum-gray-bg p-5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-nexum-blue text-white">
+            <Mail class="h-5 w-5" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-nexum-slate" data-i18n="contact.emailLabel">
+              {t.contact.emailLabel}
+            </p>
+            <a href={`mailto:${CONTACT.email}`} class="mt-1 block truncate font-semibold text-nexum-blue hover:text-nexum-red">
+              {CONTACT.email}
+            </a>
+          </div>
+          <button
+            type="button"
+            data-copy-value={CONTACT.email}
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-nexum-border bg-white px-3 py-2 text-xs font-bold text-nexum-blue transition hover:border-nexum-blue/30 hover:bg-nexum-blue-tint"
+          >
+            <Copy class="h-3.5 w-3.5" />
+            <span data-copy-label data-i18n="contact.copyBtn">{t.contact.copyBtn}</span>
+          </button>
+        </div>
+
+        <div class="flex items-start gap-4 rounded-2xl border border-nexum-border bg-nexum-gray-bg p-5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-nexum-red text-white">
+            <Phone class="h-5 w-5" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-nexum-slate" data-i18n="contact.whatsappLabel">
+              {t.contact.whatsappLabel}
+            </p>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-wa-key="hero.whatsappText" class="mt-1 block font-mono text-sm font-semibold text-nexum-blue hover:text-nexum-red">
+              {CONTACT.whatsappDisplay}
+            </a>
+          </div>
+          <button
+            type="button"
+            data-copy-value={CONTACT.whatsappDisplay}
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-nexum-border bg-white px-3 py-2 text-xs font-bold text-nexum-blue transition hover:border-nexum-blue/30 hover:bg-nexum-blue-tint"
+          >
+            <Copy class="h-3.5 w-3.5" />
+            <span data-copy-label data-i18n="contact.copyBtn">{t.contact.copyBtn}</span>
+          </button>
+        </div>
+
+        <div class="flex items-start gap-4 rounded-2xl border border-nexum-border bg-nexum-gray-bg p-5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-nexum-blue-mid text-white">
+            <MapPin class="h-5 w-5" />
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-nexum-slate" data-i18n="contact.locationLabel">
+              {t.contact.locationLabel}
+            </p>
+            <p class="mt-1 text-sm font-semibold leading-6 text-nexum-blue" data-i18n="contact.locationValue">
+              {t.contact.locationValue}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-key="hero.whatsappText"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-nexum-red px-5 py-3 text-sm font-bold text-white shadow-md shadow-nexum-red/20 transition hover:bg-nexum-red-hover"
+        >
+          <MessageCircle class="h-4 w-4" />
+          <span data-i18n="contact.openWhatsApp">{t.contact.openWhatsApp}</span>
+        </a>
+        <a
+          href={`mailto:${CONTACT.email}`}
+          data-mailto-key="contact.mailSubject"
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-nexum-blue/15 bg-nexum-blue-tint px-5 py-3 text-sm font-bold text-nexum-blue transition hover:border-nexum-blue/30 hover:bg-white"
+        >
+          <Mail class="h-4 w-4" />
+          <span data-i18n="contact.sendEmail">{t.contact.sendEmail}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <div class="rounded-[1.75rem] border border-nexum-border bg-white p-6 shadow-xl shadow-nexum-blue/5 sm:p-8">
+        <div class="border-b border-nexum-border pb-6">
+          <h3 class="font-display text-2xl font-extrabold text-nexum-blue" data-i18n="contact.formTitle">
+            {t.contact.formTitle}
+          </h3>
+          <p class="mt-2 text-sm leading-6 text-nexum-slate" data-i18n="contact.formSubtitle">
+            {t.contact.formSubtitle}
+          </p>
+        </div>
+
+        <form id="quote-form" class="mt-6 space-y-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="quote-name" class="mb-2 block text-sm font-bold text-nexum-blue" data-i18n="contact.fieldName">
+                {t.contact.fieldName}
+              </label>
+              <input
+                id="quote-name"
+                name="name"
+                type="text"
+                required
+                data-i18n-placeholder="contact.fieldNamePh"
+                placeholder={t.contact.fieldNamePh}
+                class="w-full rounded-xl border border-nexum-border bg-nexum-gray-bg px-4 py-3 text-sm text-nexum-blue outline-none transition placeholder:text-slate-400 focus:border-nexum-blue focus:bg-white focus:ring-4 focus:ring-nexum-blue/10"
+              />
+            </div>
+            <div>
+              <label for="quote-type" class="mb-2 block text-sm font-bold text-nexum-blue" data-i18n="contact.fieldType">
+                {t.contact.fieldType}
+              </label>
+              <select
+                id="quote-type"
+                name="type"
+                required
+                data-i18n-options="contact.fieldTypeOptions"
+                data-options-placeholder="contact.fieldTypePlaceholder"
+                class="w-full rounded-xl border border-nexum-border bg-nexum-gray-bg px-4 py-3 text-sm text-nexum-blue outline-none transition focus:border-nexum-blue focus:bg-white focus:ring-4 focus:ring-nexum-blue/10"
+              >
+                <option value="" disabled selected data-i18n="contact.fieldTypePlaceholder">
+                  {t.contact.fieldTypePlaceholder}
+                </option>
+                {t.contact.fieldTypeOptions.map((option) => (
+                  <option value={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="quote-message" class="mb-2 block text-sm font-bold text-nexum-blue" data-i18n="contact.fieldPart">
+              {t.contact.fieldPart}
+            </label>
+            <textarea
+              id="quote-message"
+              name="message"
+              rows="5"
+              required
+              data-i18n-placeholder="contact.fieldPartPh"
+              placeholder={t.contact.fieldPartPh}
+              class="w-full resize-y rounded-xl border border-nexum-border bg-nexum-gray-bg px-4 py-3 text-sm text-nexum-blue outline-none transition placeholder:text-slate-400 focus:border-nexum-blue focus:bg-white focus:ring-4 focus:ring-nexum-blue/10"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col gap-3 border-t border-nexum-border pt-6 sm:flex-row">
+            <button
+              type="button"
+              id="quote-whatsapp-btn"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-nexum-red px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-nexum-red/20 transition hover:bg-nexum-red-hover"
+            >
+              <MessageCircle class="h-4 w-4" />
+              <span data-i18n="contact.submitWa">{t.contact.submitWa}</span>
+            </button>
+            <button
+              type="button"
+              id="quote-email-btn"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-nexum-blue px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-nexum-blue/20 transition hover:bg-nexum-blue-mid"
+            >
+              <Send class="h-4 w-4" />
+              <span data-i18n="contact.submitMail">{t.contact.submitMail}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    function getByPath(obj, path) {
+      return path.split('.').reduce(function (acc, key) {
+        return acc && acc[key] !== undefined ? acc[key] : undefined;
+      }, obj);
+    }
+
+    function getPayload() {
+      var dataEl = document.getElementById('nexum-i18n-data');
+      if (!dataEl) return null;
+      try {
+        return JSON.parse(dataEl.textContent || '{}');
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function currentDict(payload) {
+      var lang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'es';
+      return payload.translations[lang];
+    }
+
+    var payload = getPayload();
+    if (!payload) return;
+
+    var form = document.getElementById('quote-form');
+    var waBtn = document.getElementById('quote-whatsapp-btn');
+    var mailBtn = document.getElementById('quote-email-btn');
+    if (!form || !waBtn || !mailBtn) return;
+
+    function buildMessage() {
+      var dict = currentDict(payload);
+      var name = document.getElementById('quote-name').value.trim();
+      var type = document.getElementById('quote-type').value;
+      var message = document.getElementById('quote-message').value.trim();
+      var template = dict.contact.messageTemplate || '';
+      return template
+        .split('{name}').join(name)
+        .split('{type}').join(type)
+        .split('{message}').join(message);
+    }
+
+    function openWhatsApp() {
+      if (!form.reportValidity()) return;
+      var message = buildMessage();
+      window.open(
+        'https://wa.me/' + payload.contact.whatsappRaw + '?text=' + encodeURIComponent(message),
+        '_blank',
+        'noopener,noreferrer'
+      );
+    }
+
+    function openEmail() {
+      if (!form.reportValidity()) return;
+      var dict = currentDict(payload);
+      var subject = dict.contact.mailSubject || payload.contact.email;
+      var body = buildMessage();
+      window.location.href =
+        'mailto:' + payload.contact.email +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    }
+
+    waBtn.addEventListener('click', openWhatsApp);
+    mailBtn.addEventListener('click', openEmail);
+
+    document.querySelectorAll('[data-copy-value]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-copy-value') || '';
+        var label = button.querySelector('[data-copy-label]') || button;
+        var originalText = label.textContent;
+        var dict = currentDict(payload);
+
+        function showCopied() {
+          label.textContent = dict.contact.copiedBtn || 'Copied!';
+          window.setTimeout(function () {
+            label.textContent = originalText;
+          }, 1600);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(showCopied).catch(showCopied);
+        } else {
+          var temp = document.createElement('textarea');
+          temp.value = value;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'absolute';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+          } catch (error) {}
+          document.body.removeChild(temp);
+          showCopied();
+        }
+      });
+    });
+  })();
+</script>
