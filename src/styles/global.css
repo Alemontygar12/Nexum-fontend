@@ -5,6 +5,8 @@
   --color-nexum-blue: #0D2A4F;
   --color-nexum-blue-mid: #163E70;
   --color-nexum-blue-light: #22579A;
+  --color-nexum-blue-bright: #2F6FB2;
+  --color-nexum-blue-bright-hover: #2563A8;
   --color-nexum-blue-tint: #EEF3F9;
   --color-nexum-red: #C81E25;
   --color-nexum-red-hover: #A8171D;
@@ -48,7 +50,7 @@
 
 /* Language transition */
 [data-i18n], [data-i18n-html] {
-  transition: opacity 0.16s ease;
+  transition: opacity 0.28s ease;
 }
 
 .i18n-switching [data-i18n],

@@ -163,15 +163,15 @@ const t = TRANSLATIONS[initialLang];
             var esChip = btn.querySelector('[data-lang-chip="es"]');
             var enChip = btn.querySelector('[data-lang-chip="en"]');
             if (esChip && enChip) {
+              [esChip, enChip].forEach(function (chip) {
+                chip.classList.remove('bg-nexum-blue', 'bg-nexum-red', 'text-white', 'shadow-xs', 'text-slate-600');
+              });
+
               if (lang === 'es') {
                 esChip.classList.add('bg-nexum-blue', 'text-white', 'shadow-xs');
-                esChip.classList.remove('text-slate-600');
-                enChip.classList.remove('bg-nexum-blue', 'text-white', 'shadow-xs');
                 enChip.classList.add('text-slate-600');
               } else {
                 enChip.classList.add('bg-nexum-red', 'text-white', 'shadow-xs');
-                enChip.classList.remove('text-slate-600');
-                esChip.classList.remove('bg-nexum-blue', 'text-white', 'shadow-xs');
                 esChip.classList.add('text-slate-600');
               }
             }
@@ -187,7 +187,7 @@ const t = TRANSLATIONS[initialLang];
           if (animate) {
             setTimeout(function () {
               document.documentElement.classList.remove('i18n-switching');
-            }, 120);
+            }, 300);
           }
         }
 

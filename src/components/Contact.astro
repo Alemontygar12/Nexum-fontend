@@ -10,7 +10,7 @@ const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURICompo
   <div class="absolute inset-y-0 left-0 w-1/4 bg-engineering-grid-light opacity-50"></div>
   <div class="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
     <div class="lg:col-span-5">
-      <p class="text-sm font-bold uppercase tracking-[0.24em] text-nexum-red" data-i18n="contact.eyebrow">
+      <p class="text-sm font-bold uppercase tracking-[0.24em] text-nexum-blue" data-i18n="contact.eyebrow">
         {t.contact.eyebrow}
       </p>
       <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-nexum-blue sm:text-4xl" data-i18n="contact.title">
@@ -29,7 +29,7 @@ const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURICompo
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-nexum-slate" data-i18n="contact.emailLabel">
               {t.contact.emailLabel}
             </p>
-            <a href={`mailto:${CONTACT.email}`} class="mt-1 block truncate font-semibold text-nexum-blue hover:text-nexum-red">
+            <a href={`mailto:${CONTACT.email}`} class="mt-1 block truncate font-semibold text-nexum-blue hover:text-nexum-blue-bright">
               {CONTACT.email}
             </a>
           </div>
@@ -44,14 +44,14 @@ const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURICompo
         </div>
 
         <div class="flex items-start gap-4 rounded-2xl border border-nexum-border bg-nexum-gray-bg p-5">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-nexum-red text-white">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-nexum-blue-bright text-white">
             <Phone class="h-5 w-5" />
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-nexum-slate" data-i18n="contact.whatsappLabel">
               {t.contact.whatsappLabel}
             </p>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-wa-key="hero.whatsappText" class="mt-1 block font-mono text-sm font-semibold text-nexum-blue hover:text-nexum-red">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-wa-key="hero.whatsappText" class="mt-1 block font-mono text-sm font-semibold text-nexum-blue hover:text-nexum-blue-bright">
               {CONTACT.whatsappDisplay}
             </a>
           </div>
@@ -86,7 +86,7 @@ const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURICompo
           target="_blank"
           rel="noopener noreferrer"
           data-wa-key="hero.whatsappText"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-nexum-red px-5 py-3 text-sm font-bold text-white shadow-md shadow-nexum-red/20 transition hover:bg-nexum-red-hover"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-nexum-blue-bright px-5 py-3 text-sm font-bold text-white shadow-md shadow-nexum-blue/20 transition hover:bg-nexum-blue-bright-hover"
         >
           <MessageCircle class="h-4 w-4" />
           <span data-i18n="contact.openWhatsApp">{t.contact.openWhatsApp}</span>
@@ -170,7 +170,7 @@ const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURICompo
             <button
               type="button"
               id="quote-whatsapp-btn"
-              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-nexum-red px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-nexum-red/20 transition hover:bg-nexum-red-hover"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-nexum-blue-bright px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-nexum-blue/20 transition hover:bg-nexum-blue-bright-hover"
             >
               <MessageCircle class="h-4 w-4" />
               <span data-i18n="contact.submitWa">{t.contact.submitWa}</span>
@@ -178,7 +178,7 @@ const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURICompo
             <button
               type="button"
               id="quote-email-btn"
-              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-nexum-blue px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-nexum-blue/20 transition hover:bg-nexum-blue-mid"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-nexum-blue/15 bg-nexum-blue-tint px-5 py-3.5 text-sm font-bold text-nexum-blue transition hover:border-nexum-blue/30 hover:bg-white"
             >
               <Send class="h-4 w-4" />
               <span data-i18n="contact.submitMail">{t.contact.submitMail}</span>

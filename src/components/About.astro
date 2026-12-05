@@ -10,7 +10,7 @@ const strengthIcons = [Factory, Truck, ShieldCheck];
   <div class="absolute inset-y-0 right-0 w-1/3 bg-engineering-grid-light opacity-60"></div>
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-3xl text-center">
-      <p class="text-sm font-bold uppercase tracking-[0.24em] text-nexum-red" data-i18n="about.eyebrow">
+      <p class="text-sm font-bold uppercase tracking-[0.24em] text-nexum-blue" data-i18n="about.eyebrow">
         {t.about.eyebrow}
       </p>
       <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-nexum-blue sm:text-4xl lg:text-5xl" data-i18n="about.title">
@@ -55,7 +55,7 @@ const strengthIcons = [Factory, Truck, ShieldCheck];
             const Icon = strengthIcons[index];
             return (
               <article class="group rounded-2xl border border-nexum-border bg-nexum-gray-bg p-5 transition hover:-translate-y-1 hover:border-nexum-blue/20 hover:shadow-lg">
-                <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-nexum-blue text-white transition group-hover:bg-nexum-red">
+                <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-nexum-blue text-white transition group-hover:bg-nexum-blue-bright">
                   <Icon class="h-5 w-5" />
                 </div>
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-nexum-red" data-i18n={`about.strengths.${index}.tag`}>

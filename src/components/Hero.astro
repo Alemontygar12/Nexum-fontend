@@ -15,11 +15,16 @@ const badges = [BadgeCheck, Factory, Truck];
   <div class="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:py-24">
     <div class="lg:col-span-7">
       <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-200 backdrop-blur-sm">
-        <span class="h-2 w-2 rounded-full bg-nexum-red"></span>
+        <span class="h-2 w-2 rounded-full bg-nexum-blue-bright"></span>
         <span data-i18n="hero.eyebrow">{t.hero.eyebrow}</span>
       </div>
 
-      <h1 class="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+      <img
+        src="/images/logo.jpeg"
+        alt=""
+        class="mb-8 mt-10 block h-36 w-36 rounded-[2rem] bg-white p-4 object-contain shadow-2xl ring-1 ring-white/20 sm:mt-14 sm:h-44 sm:w-44 lg:mt-16 lg:h-56 lg:w-56"
+      />
+      <h1 class="sr-only">
         <span data-i18n="hero.title">{t.hero.title}</span>
       </h1>
       <p class="mt-5 max-w-2xl text-lg font-semibold text-slate-100 sm:text-xl" data-i18n="hero.subtitle">
@@ -35,7 +40,7 @@ const badges = [BadgeCheck, Factory, Truck];
           target="_blank"
           rel="noopener noreferrer"
           data-wa-key="hero.whatsappText"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-nexum-red px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-nexum-red/25 transition hover:-translate-y-0.5 hover:bg-nexum-red-hover"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-nexum-blue-bright px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-nexum-blue/25 transition hover:-translate-y-0.5 hover:bg-nexum-blue-bright-hover"
         >
           <MessageCircle class="h-5 w-5" />
           <span data-i18n="hero.ctaPrimary">{t.hero.ctaPrimary}</span>
@@ -54,7 +59,7 @@ const badges = [BadgeCheck, Factory, Truck];
           const Icon = badges[index];
           return (
             <div class="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-              <Icon class="mb-3 h-5 w-5 text-nexum-red" />
+              <Icon class="mb-3 h-5 w-5 text-nexum-blue-bright" />
               <p class="text-sm font-bold text-white" data-i18n={`hero.badges.${index}.label`}>
                 {badge.label}
               </p>
@@ -68,7 +73,7 @@ const badges = [BadgeCheck, Factory, Truck];
     </div>
 
     <div class="relative lg:col-span-5">
-      <div class="absolute -inset-3 rounded-[2rem] bg-nexum-red/20 blur-2xl"></div>
+      <div class="absolute -inset-3 rounded-[2rem] bg-nexum-blue-bright/25 blur-2xl"></div>
       <figure class="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-slate-900 shadow-2xl">
         <img
           src="/images/hero-bus.jpg"
@@ -80,7 +85,7 @@ const badges = [BadgeCheck, Factory, Truck];
         />
         <div class="absolute inset-0 bg-gradient-to-t from-nexum-navy via-nexum-navy/20 to-transparent"></div>
         <figcaption class="absolute inset-x-0 bottom-0 p-5">
-          <div class="mb-3 h-1 w-16 rounded-full bg-nexum-red"></div>
+          <div class="mb-3 h-1 w-16 rounded-full bg-nexum-blue-bright"></div>
           <p class="max-w-sm text-sm font-medium leading-6 text-slate-200" data-i18n="hero.imageCaption">
             {t.hero.imageCaption}
           </p>

@@ -14,7 +14,7 @@ const defaultWaHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComp
         href={`mailto:${CONTACT.email}`}
         class="inline-flex items-center gap-1.5 hover:text-white transition-colors truncate"
       >
-        <Mail class="w-3.5 h-3.5 text-nexum-red shrink-0" />
+        <Mail class="w-3.5 h-3.5 text-blue-300 shrink-0" />
         <span class="font-mono tracking-tight">{CONTACT.email}</span>
       </a>
       <a
@@ -24,12 +24,12 @@ const defaultWaHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComp
         data-wa-key="hero.whatsappText"
         class="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors"
       >
-        <Phone class="w-3.5 h-3.5 text-nexum-red shrink-0" />
+        <Phone class="w-3.5 h-3.5 text-blue-300 shrink-0" />
         <span class="font-mono">{CONTACT.whatsappDisplay}</span>
       </a>
     </div>
     <div class="hidden md:flex items-center gap-1.5 text-slate-300">
-      <MapPin class="w-3.5 h-3.5 text-nexum-red shrink-0" />
+      <MapPin class="w-3.5 h-3.5 text-blue-300 shrink-0" />
       <span data-i18n="footer.locationShort">{t.footer.locationShort}</span>
     </div>
   </div>
@@ -49,16 +49,16 @@ const defaultWaHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComp
 
     <!-- Desktop Nav Links -->
     <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-nexum-blue">
-      <a href="#inicio" data-i18n="nav.home" class="hover:text-nexum-red transition-colors py-1">
+      <a href="#inicio" data-i18n="nav.home" class="hover:text-nexum-blue-bright transition-colors py-1">
         {t.nav.home}
       </a>
-      <a href="#nosotros" data-i18n="nav.about" class="hover:text-nexum-red transition-colors py-1">
+      <a href="#nosotros" data-i18n="nav.about" class="hover:text-nexum-blue-bright transition-colors py-1">
         {t.nav.about}
       </a>
-      <a href="#productos" data-i18n="nav.products" class="hover:text-nexum-red transition-colors py-1">
+      <a href="#productos" data-i18n="nav.products" class="hover:text-nexum-blue-bright transition-colors py-1">
         {t.nav.products}
       </a>
-      <a href="#contacto" data-i18n="nav.contact" class="hover:text-nexum-red transition-colors py-1">
+      <a href="#contacto" data-i18n="nav.contact" class="hover:text-nexum-blue-bright transition-colors py-1">
         {t.nav.contact}
       </a>
     </nav>
@@ -88,13 +88,13 @@ const defaultWaHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComp
         </span>
       </button>
 
-      <!-- Primary Red CTA -->
+      <!-- Primary CTA -->
       <a
         href={defaultWaHref}
         target="_blank"
         rel="noopener noreferrer"
         data-wa-key="hero.whatsappText"
-        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-nexum-red hover:bg-nexum-red-hover text-white text-sm font-semibold shadow-sm hover:shadow transition-all"
+        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-nexum-blue-bright hover:bg-nexum-blue-bright-hover text-white text-sm font-semibold shadow-sm hover:shadow transition-all"
       >
         <MessageCircle class="w-4 h-4 shrink-0" />
         <span data-i18n="nav.cta">{t.nav.cta}</span>
@@ -149,7 +149,7 @@ const defaultWaHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComp
         target="_blank"
         rel="noopener noreferrer"
         data-wa-key="hero.whatsappText"
-        class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-nexum-red hover:bg-nexum-red-hover text-white text-sm font-semibold"
+        class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-nexum-blue-bright hover:bg-nexum-blue-bright-hover text-white text-sm font-semibold"
       >
         <MessageCircle class="w-4 h-4" />
         <span data-i18n="nav.cta">{t.nav.cta}</span>
