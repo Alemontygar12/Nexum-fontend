@@ -1,9 +1,9 @@
 ---
 import { TRANSLATIONS } from '../i18n/content';
-import { Bus, Store, Wrench } from 'lucide-astro';
+import { Store, Wrench } from 'lucide-astro';
 
 const t = TRANSLATIONS.es;
-const segmentIcons = [Bus, Store, Wrench];
+const segmentIcons = [Store, Wrench];
 ---
 
 <section class="relative overflow-hidden bg-nexum-navy py-20 text-white sm:py-24">
@@ -21,7 +21,7 @@ const segmentIcons = [Bus, Store, Wrench];
       </h2>
     </div>
 
-    <div class="mt-14 grid gap-5 md:grid-cols-3">
+    <div class="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
       {t.segments.cards.map((card, index) => {
         const Icon = segmentIcons[index];
         return (

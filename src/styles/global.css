@@ -16,6 +16,7 @@
   --color-nexum-border: #E2E8F0;
 
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-montserrat: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -31,6 +32,10 @@
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat);
 }
 
 /* Subtle engineering grid background */

@@ -1,6 +1,7 @@
 ---
 import { TRANSLATIONS, CONTACT } from '../i18n/content';
 import { ArrowRight, BadgeCheck, Factory, MessageCircle, Truck } from 'lucide-astro';
+import WorldTradeMap from './WorldTradeMap.astro';
 
 const t = TRANSLATIONS.es;
 const whatsappHref = `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(t.hero.whatsappText)}`;
@@ -12,21 +13,26 @@ const badges = [BadgeCheck, Factory, Truck];
   <div class="absolute -right-24 top-16 h-72 w-72 rounded-full border border-white/10"></div>
   <div class="absolute -left-20 bottom-0 h-64 w-64 rounded-full border border-white/10"></div>
 
-  <div class="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:py-24">
-    <div class="lg:col-span-7">
+  <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-24">
+    <div class="lg:col-span-6">
       <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-200 backdrop-blur-sm">
         <span class="h-2 w-2 rounded-full bg-nexum-blue-bright"></span>
         <span data-i18n="hero.eyebrow">{t.hero.eyebrow}</span>
       </div>
 
-      <img
-        src="/images/logo.jpeg"
-        alt=""
-        class="mb-8 mt-10 block h-36 w-36 rounded-[2rem] bg-white p-4 object-contain shadow-2xl ring-1 ring-white/20 sm:mt-14 sm:h-44 sm:w-44 lg:mt-16 lg:h-56 lg:w-56"
-      />
-      <h1 class="sr-only">
-        <span data-i18n="hero.title">{t.hero.title}</span>
-      </h1>
+      <div class="mb-7 mt-8 flex flex-col gap-5 sm:mt-10 sm:flex-row sm:items-center sm:gap-6 lg:mt-12">
+        <img
+          src="/images/logo-icon.png"
+          alt="Nexum"
+          class="block h-24 w-24 shrink-0 rounded-[1.5rem] bg-white p-3.5 object-contain shadow-2xl ring-1 ring-white/20 sm:h-28 sm:w-28"
+        />
+        <h1
+          class="font-montserrat text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.35rem]"
+          data-i18n="hero.title"
+        >
+          {t.hero.title}
+        </h1>
+      </div>
       <p class="mt-5 max-w-2xl text-lg font-semibold text-slate-100 sm:text-xl" data-i18n="hero.subtitle">
         {t.hero.subtitle}
       </p>
@@ -72,25 +78,9 @@ const badges = [BadgeCheck, Factory, Truck];
       </div>
     </div>
 
-    <div class="relative lg:col-span-5">
-      <div class="absolute -inset-3 rounded-[2rem] bg-nexum-blue-bright/25 blur-2xl"></div>
-      <figure class="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-slate-900 shadow-2xl">
-        <img
-          src="/images/hero-bus.jpg"
-          alt={t.hero.title}
-          data-i18n-alt="hero.title"
-          class="h-[26rem] w-full object-cover sm:h-[30rem]"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-nexum-navy via-nexum-navy/20 to-transparent"></div>
-        <figcaption class="absolute inset-x-0 bottom-0 p-5">
-          <div class="mb-3 h-1 w-16 rounded-full bg-nexum-blue-bright"></div>
-          <p class="max-w-sm text-sm font-medium leading-6 text-slate-200" data-i18n="hero.imageCaption">
-            {t.hero.imageCaption}
-          </p>
-        </figcaption>
-      </figure>
+    <div class="relative lg:col-span-6">
+      <div class="absolute -inset-3 rounded-[2rem] bg-sky-500/20 blur-2xl"></div>
+      <WorldTradeMap />
     </div>
   </div>
 </section>

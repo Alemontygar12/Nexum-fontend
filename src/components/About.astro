@@ -1,9 +1,9 @@
 ---
 import { TRANSLATIONS } from '../i18n/content';
-import { Factory, ShieldCheck, Truck } from 'lucide-astro';
+import { Factory, Truck } from 'lucide-astro';
 
 const t = TRANSLATIONS.es;
-const strengthIcons = [Factory, Truck, ShieldCheck];
+const strengthIcons = [Factory, Truck];
 ---
 
 <section id="nosotros" class="relative overflow-hidden bg-white py-20 sm:py-24">
@@ -50,7 +50,7 @@ const strengthIcons = [Factory, Truck, ShieldCheck];
           {t.about.strengthsTitle}
         </h3>
 
-        <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
           {t.about.strengths.map((strength, index) => {
             const Icon = strengthIcons[index];
             return (
