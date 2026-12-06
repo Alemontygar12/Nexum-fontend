@@ -34,9 +34,8 @@ export const TRANSLATIONS = {
       whatsappText:
         'Hola Nexum Autopartes, me interesa solicitar una cotización de refacciones.',
       badges: [
-        { label: 'Calidad Certificada', value: 'Estándar OEM' },
-        { label: 'Cobertura', value: 'República Mexicana' },
-        { label: 'Flotillas & Autos', value: 'Ligero y Pesado' },
+        { label: 'Calidad Certificada'},
+        { label: 'Cobertura', value: 'República Mexicana' }
       ],
       imageCaption: 'Red global de importación aérea y suministro directo hacia México',
       mapBadge: 'RED DE SUMINISTRO',
