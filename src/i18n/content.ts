@@ -37,8 +37,8 @@ export const TRANSLATIONS = {
         { label: 'Calidad Certificada'},
         { label: 'Cobertura', value: 'República Mexicana' }
       ],
-      imageCaption: 'Red global de importación aérea y suministro directo hacia México',
-      mapBadge: 'RED DE SUMINISTRO',
+      imageCaption: 'Red global de suministro directo hacia México',
+      mapBadge: '',
       mapRegions: 'ASIA ·  AMÉRICA',
     },
     about: {
@@ -191,9 +191,9 @@ export const TRANSLATIONS = {
         { label: 'Coverage', value: 'Nationwide Mexico' },
         { label: 'Dual Market', value: 'Cars & Heavy Buses' },
       ],
-      imageCaption: 'Global air-freight import & direct supply network into Mexico',
+      imageCaption: 'Global direct supply network into Mexico',
       mapBadge: 'GLOBAL SUPPLY NETWORK',
-      mapRegions: 'ASIA · EUROPE · AMERICAS',
+      mapRegions: 'ASIA · AMERICAS',
     },
     about: {
       eyebrow: 'ABOUT US',

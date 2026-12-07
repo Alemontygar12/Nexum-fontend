@@ -44,5 +44,33 @@ export const TRADE_HUBS = {
       334.8,
       393.2
     ]
+  },
+  "toronto": {
+    "name": "CANADA",
+    "coords": [
+      205,
+      135
+    ]
+  },
+  "dubai": {
+    "name": "DUBAI",
+    "coords": [
+      600,
+      248
+    ]
+  },
+  "mumbai": {
+    "name": "INDIA",
+    "coords": [
+      680,
+      285
+    ]
+  },
+  "sydney": {
+    "name": "AUSTRALIA",
+    "coords": [
+      880,
+      390
+    ]
   }
 } as const;
